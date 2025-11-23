@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornal Informativo</title>
+    <style>
+        :root {
+            --color-primary: #1a5f7a;
+            --color-secondary: #f0f4f8;
+            --color-text: #1f2937;
+            --color-border: #e5e7eb;
+            --color-hover: #0d3d52;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fafbfc;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .search-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .search-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        button {
+            padding: 12px 24px;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: var(--color-hover);
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        .news-section h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 10px;
+        }
+
+        .news-card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transition: box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .news-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .news-card p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .read-more {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            padding-top: 40px;
+        }
+
+        .modal-content {
+            background-color: white;
+            max-width: 800px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            width: auto;
+        }
+
+        .close-btn:hover {
+            color: var(--color-primary);
+            background-color: transparent;
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: var(--color-primary);
+            font-size: 24px;
+            margin: 0 0 5px 0;
+        }
+
+        .modal-meta {
+            font-size: 13px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .modal-body {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--color-text);
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            padding-top: 40px;
+        }
+
+        .modal-content {
+            background-color: white;
+            max-width: 800px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            width: auto;
+        }
+
+        .close-btn:hover {
+            color: var(--color-primary);
+            background-color: transparent;
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: var(--color-primary);
+            font-size: 24px;
+            margin: 0 0 5px 0;
+        }
+
+        .modal-meta {
+            font-size: 13px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .modal-body {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--color-text);
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .sidebar-box h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 10px;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--color-secondary);
+        }
+
+        .category-list li:last-child {
+            border-bottom: none;
+        }
+
+        .category-list a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .category-list a:hover {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .about-box {
+            background-color: var(--color-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .about-box h3 {
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        .about-box p {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">📰 Jornal Informativo</div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#categories">Categorias</a>
+                <a href="#about">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-section">
+            <div class="search-title">Pesquisar Notícias</div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Digite sua busca aqui...">
+                <button onclick="searchNews()">Pesquisar</button>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <main class="news-section">
+                <h2>Últimas Notícias</h2>
+                <div id="newsContainer">
+                    <!-- Notícias serão inseridas aqui -->
+                </div>
+                <div id="searchResults" class="no-results" style="display: none;">
+                    Nenhum resultado encontrado.
+                </div>
+            </main>
+
+            <div id="articleModal" class="modal">
+                <div class="modal-content">
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                    <div class="modal-header">
+                        <h2 id="modalTitle"></h2>
+                        <div class="modal-meta" id="modalMeta"></div>
+                    </div>
+                    <div class="modal-body" id="modalBody"></div>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-box">
+                    <h3>Categorias</h3>
+                    <ul class="category-list">
+                        <li><a href="#" onclick="filterCategory('política')">Política</a></li>
+                        <li><a href="#" onclick="filterCategory('meio-ambiente')">Meio Ambiente</a></li>
+                        <li><a href="#" onclick="filterCategory('internacional')">Internacional</a></li>
+                        <li><a href="#" onclick="filterCategory('direitos')">Direitos Humanos</a></li>
+                        <li><a href="#" onclick="filterCategory('todos')">Ver Tudo</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-box about-box">
+                    <h3>Sobre Nós</h3>
+                    <p>Saiba Mais sobre Nós. Lorem ipsum dolor sit amet, consectetur adipisci elit, sed eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        const newsData = [
+            {
+                id: 1,
+                title: "Bolsonaro passa por audiência de custódia após prisão preventiva",
+                excerpt: "Ex-presidente é ouvido por juiz em audiência de custódia neste domingo, 23 de novembro. Polícia Federal investiga violação de tornozeleira eletrônica.",
+                category: "política",
+                date: "23 de nov, 2025",
+                fullContent: "O ex-presidente Jair Bolsonaro compareceu neste domingo, 23 de novembro de 2025, a uma audiência de custódia após sua prisão preventiva decretada pela Suprema Corte. A Polícia Federal investiga violações relacionadas à tornozeleira eletrônica que Bolsonaro deveria estar usando. Durante a audiência, o juiz ouviu argumentos da defesa e da acusação sobre a manutenção ou revogação da medida cautelar. A prisão preventiva foi decretada como parte de investigação sobre possíveis crimes contra o Estado Democrático de Direito. Bolsonaro nega as acusações e seu advogado argumenta pela falta de fundamentação legal da medida."
+            },
+            {
+                id: 2,
+                title: "COP30: Acordo climático deixa de fora combustíveis fósseis",
+                excerpt: "Documento final da Conferência das Nações Unidas sobre Mudanças Climáticas aumenta financiamento para nações pobres. Marina Silva reconhece progresso modesto.",
+                category: "meio-ambiente",
+                date: "22 de nov, 2025",
+                fullContent: "O acordo final da COP30, a Conferência das Nações Unidas sobre Mudanças Climáticas realizada em Belém, foi finalizado após intensas negociações. Embora o documento tenha deixado de fora menções específicas aos combustíveis fósseis em sua redação final, representa um avanço em termos de financiamento climático para países em desenvolvimento. A ministra do Meio Ambiente, Marina Silva, reconheceu o progresso alcançado mas alertou que ainda há muito a fazer. O novo mecanismo de financiamento climático promete aumentar recursos para nações pobres adaptarem-se aos efeitos das mudanças climáticas. A decisão foi alvo de críticas de ambientalistas que esperavam linguagem mais forte sobre a eliminação gradual dos combustíveis fósseis."
+            },
+            {
+                id: 3,
+                title: "Brasil reduz desmatamento em 11,08% na Amazônia em 2025",
+                excerpt: "É a terceira menor taxa da série histórica desde 1988. Governo reforça compromisso de zerar desmatamento até 2030, evitando emissões de 733,9 milhões de toneladas de CO2e.",
+                category: "meio-ambiente",
+                date: "22 de nov, 2025",
+                fullContent: "O Brasil registrou uma redução de 11,08% no desmatamento da Amazônia em 2025, marcando a terceira menor taxa desde que os registros começaram em 1988. O Cerrado também apresentou resultado positivo com redução de 11,49% na devastação. Esses dados foram divulgados pelo Instituto Nacional de Pesquisas Espaciais (INPE) e celebrados pelo governo como evidência do sucesso das políticas de conservação. Segundo o Ministério do Meio Ambiente, evitar esse desmatamento significa deixar de emitir aproximadamente 733,9 milhões de toneladas de dióxido de carbono equivalente na atmosfera. O governo reafirmou seu compromisso de alcançar o desmatamento zero até 2030, meta que é fundamental para o cumprimento dos acordos climáticos internacionais."
+            },
+            {
+                id: 4,
+                title: "Lula defende governança soberana em minerais críticos e IA no G20",
+                excerpt: "Presidente participa de cúpula do G20 em Joanesburgo e discute agenda de inovação. Lula busca fortalecer posição do Brasil em negociações internacionais.",
+                category: "política",
+                date: "23 de nov, 2025",
+                fullContent: "O presidente Luiz Inácio Lula da Silva participou da cúpula do G20 em Joanesburgo, onde defendeu a governança soberana brasileira em relação aos minerais críticos e inteligência artificial. Lula argumentou que o Brasil, como detentor de grandes reservas de minerais essenciais para tecnologias limpas, deve ter voz decisória sobre o uso e exploração desses recursos. Quanto à IA, o presidente enfatizou a importância de regulações internacionais que protejam os direitos humanos e não permitam o domínio tecnológico de poucos países. Durante as negociações, Lula buscou fortalecer a posição do Brasil como mediador em conflitos globais e defensor de uma ordem internacional mais justa. A participação foi marcada também por discussões sobre comércio internacional e financiamento climático."
+            },
+            {
+                id: 5,
+                title: "Hamas aceita liberação de reféns mas exige mudanças no cessar-fogo",
+                excerpt: "Organização palestina condiciona acordo a modificações no plano mediado pelos EUA para Gaza. Ciclos de violência deixam dezenas de mortos diariamente.",
+                category: "internacional",
+                date: "22 de nov, 2025",
+                fullContent: "O Hamas indicou que está disposto a aceitar a liberação de reféns israelenses ainda retidos em Gaza, mas condicionou o acordo a mudanças significativas no plano de cessar-fogo mediado pelos Estados Unidos. A organização palestina exige garantias de que o cessar-fogo será permanente e não apenas temporário, e que as operações militares israelenses na faixa de Gaza serão completamente encerradas. Mesmo com sinalizações de negociação, os ciclos de violência continuam deixando dezenas de mortos diariamente. As negociações ocorrem em meio a pressões internacionais para um fim imediato aos confrontos. Mediadores internacionais continuam tentando encontrar um equilíbrio entre as demandas do Hamas e as posições de Israel."
+            },
+            {
+                id: 6,
+                title: "União Europeia exige participação em negociações sobre fim da guerra na Ucrânia",
+                excerpt: "Ministros europeus debatem proposta de paz que seria desfavorável a Kiev. Europa critica falta de diálogo sobre plano de encerramento do conflito.",
+                category: "internacional",
+                date: "21 de nov, 2025",
+                fullContent: "A União Europeia declarou sua insistência em participar ativamente de qualquer negociação sobre o fim da guerra na Ucrânia, alertando contra acordos que possam ser desfavoráveis ao país ucraniano. Ministros europeus reuniram-se para discutir propostas de paz em circulação, expressando preocupação com a falta de consulta aos líderes europeus sobre planos de encerramento do conflito. A UE argumenta que, como região mais próxima geograficamente à Ucrânia e principal fornecedora de ajuda humanitária e militar, deve ter voz decisória em negociações de paz. Há críticas específicas a supostos planos que envolveriam concessões territoriais ou comprometimentos da soberania ucraniana. A posição europeia reforça que qualquer acordo deve respeitar a integridade territorial e a autodeterminação do povo ucraniano."
+            },
+            {
+                id: 7,
+                title: "Trump suspende tarifas sobre produtos agrícolas brasileiros",
+                excerpt: "Café, carne, frutas e outros produtos do Brasil ficam isentos de tarifa de 40%. Decisão beneficia exportadores brasileiros e reduz tensão comercial.",
+                category: "política",
+                date: "21 de nov, 2025",
+                fullContent: "O presidente eleito dos Estados Unidos, Donald Trump, anunciou a suspensão de tarifas sobre produtos agrícolas brasileiros, incluindo café, carne, frutas e outras commodities. Os produtos brasileiros ficarão isentos da tarifa de 40% que havia sido proposta anteriormente. A decisão representa uma vitória diplomática para o Brasil e reduz significativamente a tensão comercial entre os dois países. Exportadores brasileiros celebraram a notícia, que deve resultar em manutenção e possível expansão dos negócios com o mercado norte-americano. Analistas apontam que a decisão pode estar relacionada à importância estratégica do Brasil nas negociações comerciais internacionais e ao papel do país como mediador em conflitos globais. A medida beneficia principalmente os setores de agronegócio do país."
+            },
+            {
+                id: 8,
+                title: "Fátima Bosch, que enfrentou o crime organizado, é coroada Miss Universo 2025",
+                excerpt: "Representante do México vence concurso internacional. Bosch é conhecida por trabalho de ativismo contra o crime organizado em seu país.",
+                category: "internacional",
+                date: "23 de nov, 2025",
+                fullContent: "Fátima Bosch, representante do México, foi coroada Miss Universo 2025 no concurso realizado em novembro. Bosch é amplamente conhecida por seu ativismo contra o crime organizado em seu país, tendo enfrentado pessoalmente as consequências da violência associada ao tráfico de drogas. Sua vitória no concurso é vista como um reconhecimento não apenas de sua beleza, mas também de seu trabalho em favor dos direitos humanos e segurança. Durante o concurso, Bosch discursou sobre a importância de empoderar mulheres e criar ambientes seguros, particularmente em regiões afetadas pela violência. A coroação gerou reações positivas nas redes sociais, com muitos elogiando a escolha por uma candidata que representa mais que o tradicional critério estético, demonstrando compromisso com causas sociais importantes."
+            }
+        ];
+
+        let currentFilter = 'todos';
+
+        function displayNews(articles) {
+            const newsContainer = document.getElementById('newsContainer');
+            const searchResults = document.getElementById('searchResults');
+
+            if (articles.length === 0) {
+                newsContainer.style.display = 'none';
+                searchResults.style.display = 'block';
+                return;
+            }
+
+            newsContainer.style.display = 'block';
+            searchResults.style.display = 'none';
+
+            newsContainer.innerHTML = articles.map(article => `
+                <article class="news-card">
+                    <h3>${article.title}</h3>
+                    <p>${article.excerpt}</p>
+                    <small style="color: #999;">${article.date}</small>
+                    <br><br>
+                    <a href="#" class="read-more" onclick="openModal(${article.id})">Leia Mais →</a>
+                </article>
+            `).join('');
+        }
+
+        function openModal(articleId) {
+            const article = newsData.find(a => a.id === articleId);
+            if (article) {
+                document.getElementById('modalTitle').textContent = article.title;
+                document.getElementById('modalMeta').textContent = `Publicado em ${article.date}`;
+                document.getElementById('modalBody').innerHTML = `
+                    <p>${article.fullContent}</p>
+                `;
+                document.getElementById('articleModal').classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('articleModal').classList.remove('active');
+        }
+
+        // Fecha o modal ao clicar fora do conteúdo
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('articleModal');
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+
+        function filterCategory(category) {
+            currentFilter = category;
+            const filtered = category === 'todos' 
+                ? newsData 
+                : newsData.filter(news => news.category === category);
+            displayNews(filtered);
+        }
+
+        function searchNews() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = newsData.filter(news => 
+                news.title.toLowerCase().includes(searchTerm) ||
+                news.excerpt.toLowerCase().includes(searchTerm)
+            );
+            displayNews(filtered);
+        }
+
+        // Permite buscar ao pressionar Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchNews();
+            }
+        });
+
+        // Carrega as notícias ao iniciar a página
+        displayNews(newsData);
+    </script>
+</body>
+</html>
