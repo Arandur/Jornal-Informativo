@@ -1,0 +1,67 @@
+# Dependências e Pacotes
+node_modules/
+package-lock.json
+yarn.lock
+
+# Arquivos do Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor de Código
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# IDE
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+npm-debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variáveis de Ambiente
+.env
+.env.local
+.env.*.local
+
+# Build/Distribuição
+dist/
+build/
+*.zip
+
+# Arquivos Temporários
+*.tmp
+*.temp
+
+# Cache
+.cache/
+*.cache
+
+# Arquivos de Teste (futuros)
+coverage/
+.nyc_output/
+
+# Arquivo de Configuração Local
+config.local.js
+
+# Backup
+*.bak
+*.backup
+
+# Diretório de Uploads (futuro)
+uploads/
+
+# Dependências do Python (se usado)
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
